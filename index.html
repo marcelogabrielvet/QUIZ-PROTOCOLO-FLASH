@@ -378,7 +378,7 @@ $("iniciar").addEventListener("click", async () => {
       return;
     }
   }
-  if (info && info.tentativas >= 1 && !codigoSalvo()) {
+  if (info && info.tentativas >= 1 && !codigoSalvo() && !info.liberado) {
     $("msgIni").className = "msg err";
     $("msgIni").innerHTML = `Você já fez esta atividade. Sua nota: <strong>${fmt(info.melhor || 0)}</strong>.`;
     caixaCodigo($("msgIni"), () => { $("msgIni").className = "msg ok"; $("msgIni").textContent = "2ª tentativa liberada. Clique em Iniciar atividade."; });
